@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="./src/css/estilos.css" />
+
+    <title>Parte diario</title>
+  </head>
+  <body class="bg-light">
+    <div class="container py-4" style="max-width: 720px">
+      <!-- ====== FORMULARIO ====== -->
+      <div id="formParte" class="card shadow-sm mb-5" novalidate>
+        <div class="card-header bg-white py-3">
+          <h1 class="h5 mb-0" id="tituloForm">Nuevo parte diario</h1>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <!-- Fecha + Parte ID -->
+            <div class="col-8">
+              <label class="form-label fw-semibold" for="fecha">Fecha</label>
+              <input class="form-control" type="date" id="fechaInput" required />
+              <div class="invalid-feedback">Ingresa una fecha.</div>
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-semibold" for="parteId"> Parte ID </label>
+              <!-- lo genera JS (id autoincremental o similar) -->
+              <input class="form-control bg-light" type="text" id="parteId" disabled />
+            </div>
+
+            <!-- Equipo -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="equipoInput">Equipo</label>
+              <select class="form-select" id="equipoInput" required>
+                <!-- opciones cargadas desde JS -->
+                <option value="">Selecciona un equipo</option>
+                <option value="Equipo A">Equipo A</option>
+                <option value="Equipo B">Equipo B</option>
+                <option value="Equipo C">Equipo C</option>
+              </select>
+              <div class="invalid-feedback">Selecciona un equipo.</div>
+            </div>
+
+            <!-- Sucursal -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="sucursalInput"> Sucursal </label>
+              <select class="form-select" id="sucursalInput" required>
+                <!-- opciones cargadas desde JS -->
+                <option value="">Selecciona una sucursal</option>
+                <option value="Sucursal 1">Sucursal 1</option>
+                <option value="Sucursal 2">Sucursal 2</option>
+                <option value="Sucursal 3">Sucursal 3</option>
+              </select>
+              <div class="invalid-feedback">Selecciona una sucursal.</div>
+            </div>
+
+            <!-- Horas -->
+            <div class="col-4">
+              <label class="form-label fw-semibold" for="hsInicioInput"> Hs inicio </label>
+              <input class="form-control text-end" type="number" id="hsInicioInput" placeholder="0" required />
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-semibold" for="hsFinInput">Hs fin</label>
+              <input class="form-control text-end" type="number" id="hsFinInput" placeholder="0" required />
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-semibold" for="hsTotalesInput"> Hs totales </label>
+              <!-- calculado por JS: hsFin - hsInicio -->
+              <input class="form-control text-end fw-bold bg-light" type="text" id="hsTotalesInput" value="" readonly />
+            </div>
+            <div class="col-12">
+              <div class="text-danger small d-none" id="errorHoras">Hs fin no puede ser menor que Hs inicio.</div>
+            </div>
+
+            <!-- Combustible -->
+            <div class="col-12">
+              <div class="border rounded p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-semibold">Combustible</div>
+                    <div class="text-muted small">Registrar carga.</div>
+                  </div>
+
+                  <!-- toggle No / Si -->
+                  <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="combustible" id="combustibleNo" value="no" checked />
+                    <label class="btn btn-outline-secondary" for="combustibleNo"> No </label>
+
+                    <input type="radio" class="btn-check" name="combustible" id="combustibleSi" value="si" />
+                    <label class="btn btn-outline-secondary" for="combustibleSi"> Si </label>
+                  </div>
+                </div>
+
+                <!-- JS le saca d-none cuando se elige "Si" -->
+                <div class="row g-3 mt-1 d-none" id="bloqueCombustible">
+                  <div class="col-6">
+                    <label class="form-label fw-semibold" for="litrosInput"> Litros </label>
+                    <input class="form-control text-end" type="number" id="litrosInput" placeholder="0" />
+                    <div class="invalid-feedback">Ingresa los litros.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label fw-semibold" for="tipoCombustibleInput"> Tipo </label>
+                    <select class="form-select" id="tipoCombustibleInput">
+                      <!-- opciones cargadas desde JS -->
+                      <option value="">Selecciona un tipo</option>
+                      <option value="Nafta">Nafta</option>
+                      <option value="Diesel">Diesel</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona el tipo.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Observaciones -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="observacionesInput"> Observaciones </label>
+              <textarea class="form-control" id="observacionesInput" rows="4" placeholder="Novedades del equipo..."></textarea>
+            </div>
+
+            <!-- Estado (extra del TP: Visto / Pendiente) -->
+            <div class="col-6">
+              <label class="form-label fw-semibold" for="estadoSelect">Estado</label>
+              <select class="form-select" id="estadoSelect">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Visto">Visto</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2 py-3">
+          <button class="btn btn-outline-dark" id="limpiarForm">Limpiar</button>
+          <button class="btn btn-primary" id="guardarParte">Guardar parte</button>
+        </div>
+      </div>
+
+      <!-- ====== HISTORIAL ====== -->
+      <section>
+        <h2 class="h5 mb-1">Historial de partes</h2>
+        <p class="text-muted small mb-3">Consulta los ultimos registros para validar la correlatividad y actividad reciente.</p>
+
+        <!-- Tabs: Mis partes / Del equipo -->
+        <div class="btn-group mb-3" role="group" id="filtroHistorialContainer">
+          <input type="radio" class="btn-check" name="vistaHistorial" id="vistaMisPartes" value="mis" checked />
+          <label class="btn btn-outline-secondary" for="vistaMisPartes"> Mis partes </label>
+
+          <input type="radio" class="btn-check" name="vistaHistorial" id="vistaDelEquipo" value="equipo" />
+          <label class="btn btn-outline-secondary" for="vistaDelEquipo"> Del equipo </label>
+        </div>
+
+        <div class="mb-2">
+          <span class="text-muted small" id="partesPendientes">
+            <!-- Partes pendientes -->
+          </span>
+        </div>
+
+        <div class="d-flex flex-column gap-3" id="historialPartesContainer">JS genera una tarjeta por parte, con esta estructura:</div>
+
+        <span class="text-muted small d-none" id="historialCargando">Cargando...</span>
+
+        <!-- mensaje cuando no hay partes -->
+        <p class="text-muted d-none" id="historialVacio">Todavia no hay partes cargados.</p>
+      </section>
+    </div>
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./src/app.js" type="module"></script>
+
+    <div id="dialogoPersonalizado">
+      <div class="dialogo">
+        <div id="dialogoHeader" class="dialogo-header">
+          <h3 class="dialogo-titulo">Confirmación</h3>
+        </div>
+        <div id="dialogoBody" class="dialogo-body">
+          <p>¿Estás seguro de que deseas eliminar este parte?</p>
+        </div>
+        <div class="dialogo-footer">
+          <button id="dialogoBtnSecondary" class="btn btn-secondary">Cancelar</button>
+          <button id="dialogoBtnPrimary" class="btn btn-primary">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
