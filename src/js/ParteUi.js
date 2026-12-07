@@ -41,7 +41,10 @@ export class ParteUi {
     });
     this.vistaMisPartes.addEventListener('change', () => this.renderPartes());
     this.vistaDelEquipo.addEventListener('change', () => this.renderPartes());
-    this.equipoInput.addEventListener('change', () => this.renderPartes());
+    this.equipoInput.addEventListener('change', () => {
+      this.actualizarEstadoFiltroEquipo();
+      this.renderPartes();
+    });
 
     this.hsInicioInput.addEventListener('input', () => {
       console.log('hsInicioInput.value:', parseInt(this.hsInicioInput.value));
@@ -69,6 +72,19 @@ export class ParteUi {
         this.eliminarParte(parteId);
       }
     });
+
+    this.actualizarEstadoFiltroEquipo();
+  }
+
+  actualizarEstadoFiltroEquipo() {
+    const hayEquipoSeleccionado = this.equipoInput.value !== '';
+
+    this.vistaDelEquipo.disabled = !hayEquipoSeleccionado;
+
+    // Si se queda sin equipo, volver a "Mis partes".
+    if (!hayEquipoSeleccionado && this.vistaDelEquipo.checked) {
+      this.vistaMisPartes.checked = true;
+    }
   }
 
   cambiarEstadoParte(parteId) {
