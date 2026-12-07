@@ -13,7 +13,7 @@ export class ParteManager {
         hsTotales: 158,
         litros: 50,
         tipoCombustible: 'Nafta',
-        observaciones: 'Sin novedades',
+        observaciones: 'Datos precargados desde el array en ParteManager.js',
         estado: 'Visto',
       },
       {
@@ -26,7 +26,7 @@ export class ParteManager {
         hsTotales: 42,
         litros: 30,
         tipoCombustible: 'Nafta',
-        observaciones: 'Sin novedades',
+        observaciones: 'Datos precargados desde el array en ParteManager.js',
         estado: 'Visto',
       },
       {
@@ -39,7 +39,7 @@ export class ParteManager {
         hsTotales: 100,
         litros: 60,
         tipoCombustible: 'Diesel',
-        observaciones: 'Sin novedades',
+        observaciones: 'Datos precargados desde el array en ParteManager.js',
         estado: 'Pendiente',
       },
     ];
