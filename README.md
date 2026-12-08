@@ -1,6 +1,6 @@
 # 📋 Parte Diario
 
-Aplicación web interactiva desarrollada como trabajo práctico final del **Módulo 2 – Introducción a JavaScript**, correspondiente a la Diplomatura Full Stack.
+Aplicación web interactiva desarrollada como trabajo práctico final del **Módulo 2 – JavaScript**, correspondiente a la Diplomatura Full Stack.
 
 El proyecto consiste en una aplicación para registrar y administrar partes diarios de trabajo de equipos, permitiendo controlar las horas trabajadas, el consumo de combustible y las observaciones de cada jornada.
 
